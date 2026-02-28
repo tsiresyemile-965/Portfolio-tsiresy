@@ -1,6 +1,6 @@
-/* --- Global Styles --- */
+
 html {
-    scroll-behavior: smooth; /* Défilement doux */
+    scroll-behavior: smooth;
 }
 
 body {
@@ -10,7 +10,7 @@ body {
   color: white;
   padding-bottom: 60px;
   scroll-padding-top: 70px;
-  overflow-x: hidden; /* Empêche le défilement horizontal */
+  overflow-x: hidden;
 }
 
 /* --- NAVIGATION --- */
@@ -58,7 +58,7 @@ body {
   color: #00ccff;
 }
 
-/* HAMBURGER */
+
 #menu-toggle {
   display: none;
 }
@@ -78,7 +78,7 @@ body {
   transition: all 0.3s;
 }
 
-/* RESPONSIVE NAVIGATION */
+
 @media (max-width: 768px) {
   .hamburger {
     display: block;
@@ -108,7 +108,6 @@ body {
   }
 }
 
-/* --- HEADER --- */
 header {
   text-align: center;
   padding: 120px 20px 60px 20px;
@@ -172,32 +171,27 @@ header h3 {
     color: #cccccc;
 }
 
-/* --- BOUTON CV (Fixed en bas à droite) --- */
 .btn-cv {
   display: inline-block;
-  position: fixed; /* Manao azy ho fixed */
-  bottom: 50px;    /* 20px miala ny ambany */
-  right: 20px;     /* 20px miala ny havanana */
-  z-index: 1001;   /* Mba ho eo ambonin'ny zavatra rehetra */
+  position: fixed; 
+  bottom: 50px;    
+  right: 20px;    
+  z-index: 1001; 
   
   background: linear-gradient(135deg, #0066ff, #00ccff);
   color: white;
-  padding: 15px 25px; /* Nataoko somary lehibe kokoa */
+  padding: 15px 25px;
   border-radius: 50px;
   text-decoration: none;
   font-weight: bold;
   box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-  
-  /* Animasiona mitsinkafona */
   animation: floatBtn 2s ease-in-out infinite alternate;
   transition: all 0.3s ease;
 }
-
-/* Hover effect */
 .btn-cv:hover {
-  background: linear-gradient(135deg, #00ccff, #0066ff); /* Mivadika loko */
-  color: white; /* Mijanona ho fotsy ny soratra */
-  transform: translateY(-8px); /* Miakatra kely amin'ny hover */
+  background: linear-gradient(135deg, #00ccff, #0066ff); 
+  color: white;
+  transform: translateY(-8px); 
   box-shadow: 0 8px 20px rgba(0,123,255,0.5);
 }
 
@@ -206,7 +200,6 @@ header h3 {
   to { transform: translateY(-5px); }
 }
 
-/* Fanafoanana ny float sy ny fihetsika fixed raha amin'ny finday kely loatra */
 @media (max-width: 480px) {
     .btn-cv {
         padding: 10px 20px;
@@ -214,20 +207,20 @@ header h3 {
     }
 }
 
-/* --- SECTIONS (Elanelana mitokana) --- */
+
 .section {
-  min-height: 100vh; /* Seksiona tsirairay feno écran */
+  min-height: 100vh; 
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 80px 20px; /* Padding ambony/ambany ho an'ny elanelana */
+  padding: 80px 20px; 
   box-sizing: border-box;
-  scroll-margin-top: 60px; /* Manampy elanelana rehefa manindry menu */
+  scroll-margin-top: 60px; 
 }
 
-/* Fanampiny raha mbola tsy eo: */
+
 body {
-    padding-bottom: 50px; /* Mba tsy ho takonan'ny footer ny atiny */
+    padding-bottom: 50px; 
 }
 
 
@@ -253,7 +246,6 @@ h2 {
   font-size: 1.8em;
 }
 
-/* --- SKILLS & PROGRESS --- */
 .skills {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -314,10 +306,10 @@ h2 {
   border-radius: 10px;
 }
 
-//* --- CONTACT (Endrika taloha fa responsive) --- */
+
 .social-icons {
   display: flex;
-  flex-direction: column; /* Natao mitsangana */
+  flex-direction: column; 
   gap: 10px;
   margin-top: 20px;
 }
@@ -346,13 +338,13 @@ h2 {
 }
 
 
-/* --- FOOTER (Raikitra amin'ny farany ambany) --- */
+
 footer {
-  position: fixed; /* Raikitra eo amin'ny écran */
+  position: fixed; 
   bottom: 0;
   left: 0;
   width: 100%;
-  background: #0b1120; /* Loko maizina kokoa kely */
+  background: #0b1120; 
   color: white;
   text-align: center;
   padding: 15px 0;
