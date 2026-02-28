@@ -1,0 +1,361 @@
+/* --- Global Styles --- */
+html {
+    scroll-behavior: smooth; /* Défilement doux */
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Plus moderne */
+  background: #0F172A;
+  color: white;
+  padding-bottom: 60px;
+  scroll-padding-top: 70px;
+  overflow-x: hidden; /* Empêche le défilement horizontal */
+}
+
+/* --- NAVIGATION --- */
+.navigation {
+  background: #f60a8c00;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  border-bottom: 1px solid #333;
+  box-sizing: border-box;
+}
+
+.logo a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.5em;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navigation li {
+  margin: 0 15px;
+}
+
+.navigation a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navigation a:hover {
+  color: #00ccff;
+}
+
+/* HAMBURGER */
+#menu-toggle {
+  display: none;
+}
+ 
+.hamburger {
+  display: none;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: white;
+  margin: 5px auto;
+  transition: all 0.3s;
+}
+
+/* RESPONSIVE NAVIGATION */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    position: fixed;
+    top: 60px;
+    right: -100%;
+    background: #0F172A;
+    width: 250px;
+    height: calc(100vh - 60px);
+    text-align: center;
+    padding: 20px 0;
+    border-left: 1px solid #333;
+    transition: 0.3s;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+  }
+
+  .navigation li {
+    margin: 30px 0;
+  }
+
+  #menu-toggle:checked ~ .nav-links {
+    right: 0;
+  }
+}
+
+/* --- HEADER --- */
+header {
+  text-align: center;
+  padding: 120px 20px 60px 20px;
+  color: white;
+}
+
+header img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 4px solid white;
+  object-fit: cover;
+  transition: 0.5s;
+  margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin: 10px 0;
+}
+
+header h3 {
+    font-weight: 300;
+    margin: 0;
+}
+
+/* Réduction taille sur mobile */
+@media (max-width: 480px) {
+    header h1 { font-size: 1.8em; }
+    header img { width: 120px; height: 120px; }
+}
+
+/* --- LOGOS TECH --- */
+.tech-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 10px;
+    margin: 30px auto;
+    width: fit-content;
+    max-width: 90%;
+}
+
+.tech-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+}
+
+.tech-item i {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.tech-item span {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #cccccc;
+}
+
+/* --- BOUTON CV (Fixed en bas à droite) --- */
+.btn-cv {
+  display: inline-block;
+  position: fixed; /* Manao azy ho fixed */
+  bottom: 50px;    /* 20px miala ny ambany */
+  right: 20px;     /* 20px miala ny havanana */
+  z-index: 1001;   /* Mba ho eo ambonin'ny zavatra rehetra */
+  
+  background: linear-gradient(135deg, #0066ff, #00ccff);
+  color: white;
+  padding: 15px 25px; /* Nataoko somary lehibe kokoa */
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  
+  /* Animasiona mitsinkafona */
+  animation: floatBtn 2s ease-in-out infinite alternate;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.btn-cv:hover {
+  background: linear-gradient(135deg, #00ccff, #0066ff); /* Mivadika loko */
+  color: white; /* Mijanona ho fotsy ny soratra */
+  transform: translateY(-8px); /* Miakatra kely amin'ny hover */
+  box-shadow: 0 8px 20px rgba(0,123,255,0.5);
+}
+
+@keyframes floatBtn {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+
+/* Fanafoanana ny float sy ny fihetsika fixed raha amin'ny finday kely loatra */
+@media (max-width: 480px) {
+    .btn-cv {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+}
+
+/* --- SECTIONS (Elanelana mitokana) --- */
+.section {
+  min-height: 100vh; /* Seksiona tsirairay feno écran */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px; /* Padding ambony/ambany ho an'ny elanelana */
+  box-sizing: border-box;
+  scroll-margin-top: 60px; /* Manampy elanelana rehefa manindry menu */
+}
+
+/* Fanampiny raha mbola tsy eo: */
+body {
+    padding-bottom: 50px; /* Mba tsy ho takonan'ny footer ny atiny */
+}
+
+
+.content {
+  background: white;
+  color: #333;
+  padding: 40px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 800px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 480px) {
+    .content { padding: 20px; }
+    .section { padding: 20px 10px; }
+}
+
+h2 {
+  color: #0F172A;
+  border-bottom: 2px solid #0066ff;
+  padding-bottom: 10px;
+  font-size: 1.8em;
+}
+
+/* --- SKILLS & PROGRESS --- */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.skill {
+  padding: 15px;
+  background: #f4f4f4;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+  transition: 0.3s;
+  font-size: 0.9em;
+}
+
+.skill:hover {
+  background: #0066ff;
+  color: white;
+  transform: translateY(-5px);
+}
+
+.skill i {
+  display: block;
+  font-size: 1.5em;
+  margin-bottom: 10px;
+  color: #0066ff;
+  transition: color 0.3s;
+}
+
+.skill:hover i {
+  color: white;
+}
+
+.progress-box {
+  margin-bottom: 15px;
+}
+
+.progress-box p {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin: 0 0 5px 0;
+  color: #333;
+}
+
+.progress-bar {
+  height: 10px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background: linear-gradient(90deg, #0066ff, #00ccff);
+  border-radius: 10px;
+}
+
+//* --- CONTACT (Endrika taloha fa responsive) --- */
+.social-icons {
+  display: flex;
+  flex-direction: column; /* Natao mitsangana */
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  color: #0066ff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.1em;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #00ccff;
+  transform: translateX(10px); /* Mihetsika miankavanana amin'ny hover */
+}
+
+.social-icons i {
+  margin-right: 15px;
+  width: 25px;
+  text-align: center;
+  font-size: 1.2em;
+}
+
+
+/* --- FOOTER (Raikitra amin'ny farany ambany) --- */
+footer {
+  position: fixed; /* Raikitra eo amin'ny écran */
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #0b1120; /* Loko maizina kokoa kely */
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  border-top: 1px solid #333;
+  z-index: 1000;
+}
